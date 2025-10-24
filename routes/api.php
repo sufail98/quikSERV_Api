@@ -1,0 +1,105 @@
+<?php
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\UnitController;
+use App\Http\Controllers\GroupController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\VatController;
+use App\Http\Controllers\BranchController;
+
+
+
+Route::get('/user', function (Request $request) {
+    return $request->user();
+})->middleware('auth:sanctum');
+
+
+
+Route::prefix('company')->group(function () {
+    Route::post('/get-company', [CompanyController::class, 'GetCompany']);
+});
+Route::get('/check-auth', [UserController::class, 'checkAuth']);
+
+Route::middleware(['database.switcher'])->group(function () {
+    Route::post('/login', [UserController::class, 'login']);
+});
+
+
+
+Route::middleware(['database.switcher', 'auth:sanctum'])->group(function () {
+
+    // User
+    Route::prefix('user')->group(function () {
+        Route::post('/logout', [UserController::class, 'logout']);
+        Route::post('/save-user', [UserController::class, 'store']);
+    });
+
+    // Branch
+    Route::prefix('branch')->group(function () {
+        Route::get('/branches', [BranchController::class, 'index']);
+    });
+
+    // Unit
+    Route::prefix('unit')->group(function () {
+        Route::get('/units', [UnitController::class, 'index']);
+        Route::get('/get-unit/{id}', [UnitController::class, 'show']);
+        Route::post('/save-unit', [UnitController::class, 'store']);
+        Route::post('/update-unit/{id}', [UnitController::class, 'update']);
+        Route::get('/delete-unit/{id}', [UnitController::class, 'destroy']);
+        Route::get('/usertypes', [UnitController::class, 'usertypes']);
+        Route::get('/get-suppliers', [UnitController::class, 'getSuppliers']);
+        Route::get('/get-cashiers', [UnitController::class, 'getCashiers']);
+    });
+
+    // Group
+    Route::prefix('group')->group(function () {
+        Route::get('/groups', [GroupController::class, 'index']);
+        Route::get('/get-group/{id}', [GroupController::class, 'show']);
+        Route::post('/save-group', [GroupController::class, 'store']);
+        Route::post('/update-group/{id}', [GroupController::class, 'update']);
+        Route::get('/delete-group/{id}', [GroupController::class, 'destroy']);
+    });
+
+    // category
+    Route::prefix('category')->group(function () {
+        Route::get('/categories', [CategoryController::class, 'index']);
+        Route::get('/get-category/{id}', [CategoryController::class, 'show']);
+        Route::post('/save-category', [CategoryController::class, 'store']);
+        Route::post('/update-category/{id}', [CategoryController::class, 'update']);
+        Route::get('/delete-category/{id}', [CategoryController::class, 'destroy']);
+    });
+
+    // vat
+    Route::prefix('vat')->group(function () {
+        Route::get('/vat', [VatController::class, 'index']);
+        Route::get('/get-vat/{id}', [VatController::class, 'show']);
+        Route::post('/save-vat', [VatController::class, 'store']);
+        Route::post('/update-vat/{id}', [VatController::class, 'update']);
+        Route::get('/delete-vat/{id}', [VatController::class, 'destroy']);
+    });
+
+});
+
+
+
+
+
+// Route::get('/debug-token', function (\Illuminate\Http\Request $request) {
+//     $default = config('database.default');
+//     $connections = config('database.connections');
+
+//     $tokenModel = new \App\Models\DynamicPersonalAccessToken();
+//     $tokenConnection = $tokenModel->getConnectionName();
+
+//     return response()->json([
+//         'default_db' => $default,
+//         'token_connection' => $tokenConnection,
+//         'all_connections' => array_keys($connections),
+//         'header_db' => $request->header('X-Database-Name'),
+//     ]);
+// })->middleware('database.switcher');
+
