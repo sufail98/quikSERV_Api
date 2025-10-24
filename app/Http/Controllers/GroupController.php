@@ -10,7 +10,7 @@ class GroupController extends Controller
 {
     public function index()
     {
-        $Group = DB::select('SELECT * FROM get_all_groups');
+        $Group = DB::select('SELECT * FROM get_all_groups()');
 
         if (!empty($Group)) {
             return response()->json([

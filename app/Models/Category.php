@@ -22,7 +22,7 @@ class Category extends Model
     ];
 
 
-    public function getcategoryimageAttribute($value)
+    public function getCategoryImageAttribute($value)
     {
         if ($value) {
             return asset('storage/' . $value);

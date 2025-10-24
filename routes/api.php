@@ -10,7 +10,7 @@ use App\Http\Controllers\GroupController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\VatController;
 use App\Http\Controllers\BranchController;
-
+use App\Http\Controllers\ProductController;
 
 
 Route::get('/user', function (Request $request) {
@@ -80,6 +80,16 @@ Route::middleware(['database.switcher', 'auth:sanctum'])->group(function () {
         Route::post('/save-vat', [VatController::class, 'store']);
         Route::post('/update-vat/{id}', [VatController::class, 'update']);
         Route::get('/delete-vat/{id}', [VatController::class, 'destroy']);
+    });
+
+    // vat
+    Route::prefix('product')->group(function () {
+        Route::get('/products', [ProductController::class, 'index']);
+        Route::get('/get-product/{id}', [ProductController::class, 'show']);
+        Route::post('/save-product', [ProductController::class, 'store']);
+        Route::post('/update-product/{id}', [ProductController::class, 'update']);
+        Route::get('/delete-product/{id}', [ProductController::class, 'destroy']);
+        Route::post('/productsNew', [ProductController::class, 'productsNew']);
     });
 
 });

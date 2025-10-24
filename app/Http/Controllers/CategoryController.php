@@ -11,7 +11,7 @@ class CategoryController extends Controller
 {
     public function index()
     {
-        $Categories = DB::select('SELECT * FROM get_all_categories');
+        $Categories = DB::select('SELECT * FROM get_all_categories()');
 
         if (!empty($Categories)) {
             return response()->json([

@@ -10,7 +10,7 @@ class VatController extends Controller
 {
     public function index()
     {
-        $Vat = DB::select('SELECT * FROM get_all_vat');
+        $Vat = DB::select('SELECT * FROM get_all_vat()');
 
         if (!empty($Vat)) {
             return response()->json([
