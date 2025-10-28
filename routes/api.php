@@ -11,6 +11,8 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\VatController;
 use App\Http\Controllers\BranchController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\SalesMasterController;
+use App\Http\Controllers\AccountLedgerController;
 
 
 Route::get('/user', function (Request $request) {
@@ -82,7 +84,7 @@ Route::middleware(['database.switcher', 'auth:sanctum'])->group(function () {
         Route::get('/delete-vat/{id}', [VatController::class, 'destroy']);
     });
 
-    // vat
+    // product
     Route::prefix('product')->group(function () {
         Route::get('/products', [ProductController::class, 'index']);
         Route::get('/get-product/{id}', [ProductController::class, 'show']);
@@ -90,6 +92,28 @@ Route::middleware(['database.switcher', 'auth:sanctum'])->group(function () {
         Route::post('/update-product/{id}', [ProductController::class, 'update']);
         Route::get('/delete-product/{id}', [ProductController::class, 'destroy']);
         Route::post('/productsNew', [ProductController::class, 'productsNew']);
+    });
+
+    // accountledger
+    Route::prefix('accountledger')->group(function () {
+        Route::get('/accountledger', [AccountLedgerController::class, 'index']);
+        Route::get('/get-accountledger/{id}', [AccountLedgerController::class, 'show']);
+        Route::post('/save-accountledger', [AccountLedgerController::class, 'store']);
+        Route::post('/update-accountledger/{id}', [AccountLedgerController::class, 'update']);
+        Route::get('/delete-accountledger/{id}', [AccountLedgerController::class, 'destroy']);
+        Route::get('/without-customer-accountledgers', [AccountLedgerController::class, 'WithoutCustomerVendor']);
+        Route::get('/cashBank-ledgers', [AccountLedgerController::class, 'cashAndBankLedgers']);
+        Route::get('/cash-ledgers', [AccountLedgerController::class, 'cashLedgers']);
+        Route::get('/Bank-ledgers', [AccountLedgerController::class, 'BankLedgers']);
+    });
+
+    // SalesMaster
+    Route::prefix('salesmaster')->group(function () {
+        Route::post('/item-wise-sales-summary', [SalesMasterController::class, 'ItemWiseSalesSummary']);
+        Route::post('/get-closedBills', [SalesMasterController::class, 'getClosedBillsByDate']);
+        Route::post('/pendingBills-ByDate', [SalesMasterController::class, 'getPendingBillsByDate']);
+        Route::post('/get-salesmaster-date', [SalesMasterController::class, 'getSalesMasterDate']);
+        Route::post('/summary-report-payment-mode', [SalesMasterController::class, 'SummaryReportPaymentMode']);
     });
 
 });

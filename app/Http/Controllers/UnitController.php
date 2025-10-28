@@ -125,7 +125,7 @@ class UnitController extends Controller
             }
 
             $result = DB::select('SELECT * FROM public.update_unit(?, ?, ?, ?, ?)', [
-                $request->unit_id,
+                $id,
                 $request->unit_name,
                 $request->branchId,
                 now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s'), 
