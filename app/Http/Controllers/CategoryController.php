@@ -14,6 +14,13 @@ class CategoryController extends Controller
         $Categories = DB::select('SELECT * FROM get_all_categories()');
 
         if (!empty($Categories)) {
+
+            $Categories = array_map(function ($cat) {
+                if (!empty($cat->categoryimage)) {
+                    $cat->categoryimage = asset('storage/' . $cat->categoryimage);
+                }
+                return $cat;
+            }, $Categories);
             return response()->json([
                 'status' => 200,
                 'error' => false,

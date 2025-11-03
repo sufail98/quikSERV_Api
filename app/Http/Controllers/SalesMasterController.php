@@ -179,10 +179,16 @@ class SalesMasterController extends Controller
             $cash_amount = 0;
             $card_amount = 0;
 
+            // foreach ($summary_report as $report) {
+            //     $cash_amount += (float) $report->cashamount ?? 0;
+            //     $card_amount += (float) $report->cardamount ?? 0;
+            // }
+
             foreach ($summary_report as $report) {
-                $cash_amount += (float) $report->cashamount ?? 0;
-                $card_amount += (float) $report->cardamount ?? 0;
+                $cash_amount += (float) ($report->cashamount ?? $report->cash ?? 0);
+                $card_amount += (float) ($report->cardamount ?? $report->card ?? 0);
             }
+
 
             $cash_balance = $cash_amount - $cash_expense;
             $bank_balance = $card_amount - $bank_expense;
