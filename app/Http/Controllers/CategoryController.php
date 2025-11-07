@@ -72,6 +72,7 @@ class CategoryController extends Controller
             }
 
             $maxId = (Category::max('category_id') ?? 0) + 1;
+            $imagePath = null;
 
             if ($request->hasFile('CategoryImage')) {
                 $imagePath = $request->file('CategoryImage')->store('category', 'public');
@@ -132,6 +133,7 @@ class CategoryController extends Controller
                 }
             }
 
+            $imagePath = $Categories->CategoryImage;
             // Handle logo upload and delete old file if exists
             if ($request->hasFile('CategoryImage')) {
                 $oldLogoPath = $Categories->getRawOriginal('CategoryImage');

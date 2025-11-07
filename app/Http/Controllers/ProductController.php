@@ -86,7 +86,9 @@ class ProductController extends Controller
                 ], 409);
             }
 
-            $maxId = (Product::max('ProductCode') ?? 0) + 1;
+            // $maxId = (Product::max('ProductCode') ?? 0) + 1;
+            $maxId = (Product::selectRaw('MAX("ProductCode"::int) as max_code')->value('max_code') ?? 0) + 1;
+
             $imagePath = null;
             if ($request->hasFile('ProductImage')) {
                 $imagePath = $request->file('ProductImage')->store('product', 'public');
