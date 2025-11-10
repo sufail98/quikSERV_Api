@@ -13,6 +13,8 @@ use App\Http\Controllers\BranchController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SalesMasterController;
 use App\Http\Controllers\AccountLedgerController;
+use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\TableController;
 
 
 Route::get('/user', function (Request $request) {
@@ -114,6 +116,31 @@ Route::middleware(['database.switcher', 'auth:sanctum'])->group(function () {
         Route::post('/pendingBills-ByDate', [SalesMasterController::class, 'getPendingBillsByDate']);
         Route::post('/get-salesmaster-date', [SalesMasterController::class, 'getSalesMasterDate']);
         Route::post('/summary-report-payment-mode', [SalesMasterController::class, 'SummaryReportPaymentMode']);
+    });
+
+    // settings
+    Route::prefix('settings')->group(function () {
+        Route::get('/all-settings', [SettingsController::class, 'index']);
+        Route::post('/update-settings/{id}', [SettingsController::class, 'update']);
+        Route::get('/all-groupPrinters', [SettingsController::class, 'AllGroupPrinters']);
+        Route::post('/save-groupPrinters', [SettingsController::class, 'SaveGroupPrinters']);
+        Route::post('/save-printerSettings', [SettingsController::class, 'SavePrinterSettings']);
+        Route::get('/fetch-printerSettings', [SettingsController::class, 'FetchPrinterSettings']);
+        Route::get('/fetch-salesToken/{id}', [SettingsController::class, 'FetchSalesBillToken']);
+        Route::post('/update-salesToken', [SettingsController::class, 'UpdateSalesBillToken']);
+    });
+
+
+    // settings
+    Route::prefix('table')->group(function () {
+        Route::get('/all-tables/{id}', [TableController::class, 'index']);
+        Route::post('/update-settings/{id}', [TableController::class, 'update']);
+        Route::get('/all-groupPrinters', [TableController::class, 'AllGroupPrinters']);
+        Route::post('/save-groupPrinters', [TableController::class, 'SaveGroupPrinters']);
+        Route::post('/save-printerSettings', [TableController::class, 'SavePrinterSettings']);
+        Route::get('/fetch-printerSettings', [TableController::class, 'FetchPrinterSettings']);
+        Route::get('/fetch-salesToken/{id}', [TableController::class, 'FetchSalesBillToken']);
+        Route::post('/update-salesToken', [TableController::class, 'UpdateSalesBillToken']);
     });
 
 });
