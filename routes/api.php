@@ -130,17 +130,21 @@ Route::middleware(['database.switcher', 'auth:sanctum'])->group(function () {
         Route::post('/update-salesToken', [SettingsController::class, 'UpdateSalesBillToken']);
     });
 
-
-    // settings
+    // table
     Route::prefix('table')->group(function () {
         Route::get('/all-tables/{id}', [TableController::class, 'index']);
-        Route::post('/update-settings/{id}', [TableController::class, 'update']);
-        Route::get('/all-groupPrinters', [TableController::class, 'AllGroupPrinters']);
-        Route::post('/save-groupPrinters', [TableController::class, 'SaveGroupPrinters']);
-        Route::post('/save-printerSettings', [TableController::class, 'SavePrinterSettings']);
-        Route::get('/fetch-printerSettings', [TableController::class, 'FetchPrinterSettings']);
-        Route::get('/fetch-salesToken/{id}', [TableController::class, 'FetchSalesBillToken']);
-        Route::post('/update-salesToken', [TableController::class, 'UpdateSalesBillToken']);
+        Route::post('/save-tables', [TableController::class, 'store']);
+        Route::post('/update-tables/{id}', [TableController::class, 'update']);
+        Route::get('/delete-tables/{id}', [TableController::class, 'destroy']);
+        Route::get('/all-tableGroups/{id}', [TableController::class, 'AllTableCategories']);
+        Route::get('/tablesbytableorders/{id}', [TableController::class, 'TablesBytableOrders']);
+        Route::post('/tablesbytableordersByUserId', [TableController::class, 'TablesBytableOrdersByUser']);
+        Route::get('/runningtablesByUserId/{id}', [TableController::class, 'RunningTablesByUserId']);
+        Route::get('/all-runningtables/{id}', [TableController::class, 'AllRunningTables']);
+        Route::post('/invoicetablesByDate', [TableController::class, 'InvoiceTablesByUserAndDate']);
+        Route::get('/printed-table/{id}', [TableController::class, 'PrintedTablesByUserId']);
+        Route::get('/takeaway-runningOrders/{id}', [TableController::class, 'TakeawayRunningByUserId']);
+
     });
 
 });
