@@ -111,11 +111,27 @@ Route::middleware(['database.switcher', 'auth:sanctum'])->group(function () {
 
     // SalesMaster
     Route::prefix('salesmaster')->group(function () {
+        Route::get('/salesmaster/{id}', [SalesMasterController::class, 'index']);
+        Route::post('/get-salesmaster', [SalesMasterController::class, 'show']);
+        Route::post('/save-salesmaster', [SalesMasterController::class, 'store']);
+        Route::post('/update-salesmaster/{id}', [SalesMasterController::class, 'update']);
+        Route::get('/delete-salesmaster/{id}', [SalesMasterController::class, 'destroy']);
         Route::post('/item-wise-sales-summary', [SalesMasterController::class, 'ItemWiseSalesSummary']);
         Route::post('/get-closedBills', [SalesMasterController::class, 'getClosedBillsByDate']);
         Route::post('/pendingBills-ByDate', [SalesMasterController::class, 'getPendingBillsByDate']);
         Route::post('/get-salesmaster-date', [SalesMasterController::class, 'getSalesMasterDate']);
         Route::post('/summary-report-payment-mode', [SalesMasterController::class, 'SummaryReportPaymentMode']);
+        Route::post('/save-salesfromorder', [SalesMasterController::class, 'saveSalesFromTableOrderMaster']);
+        Route::post('/close-bill', [SalesMasterController::class, 'CloseBill']);
+        Route::post('/save-salesfromorderNew', [SalesMasterController::class, 'saveSalesFromTableOrderMasterNew']);
+        Route::post('/delete-token', [SalesMasterController::class, 'DeleteToken']);
+        Route::get('/get-salesItems/{id}', [SalesMasterController::class, 'getSalesItems']);
+        Route::post('/delete-salesItem', [SalesMasterController::class, 'DeleteSalesDetailsById']);
+        Route::post('/add-salesItem', [SalesMasterController::class, 'AddSalesItem']);
+        Route::post('/save-salesmasterNew', [SalesMasterController::class, 'saveSalesMasterNew']);
+        Route::get('/reset-sales-token/{id}', [SalesMasterController::class, 'ResetSalesToken']);
+        Route::post('/item-wise-sales-summaryNew', [SalesMasterController::class, 'ItemWiseSalesSummaryNew']);
+        Route::post('/save-salesCountermaster', [SalesMasterController::class, 'saveSalesMasterByCounter']);
     });
 
     // settings
