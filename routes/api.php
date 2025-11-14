@@ -15,6 +15,7 @@ use App\Http\Controllers\SalesMasterController;
 use App\Http\Controllers\AccountLedgerController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TableController;
+use App\Http\Controllers\CounterController;
 
 
 Route::get('/user', function (Request $request) {
@@ -161,6 +162,14 @@ Route::middleware(['database.switcher', 'auth:sanctum'])->group(function () {
         Route::get('/printed-table/{id}', [TableController::class, 'PrintedTablesByUserId']);
         Route::get('/takeaway-runningOrders/{id}', [TableController::class, 'TakeawayRunningByUserId']);
 
+    });
+
+    // table
+    Route::prefix('counter')->group(function () {
+        Route::post('/fetch-counter-details', [CounterController::class, 'fetchCounterDetailsByMachine']);
+        Route::post('/save-counter-details', [CounterController::class, 'store']);
+        Route::post('/save-counter-bill-details', [CounterController::class, 'SaveCounterBillDetails']);
+        Route::post('/fetch-counter-bill-details', [CounterController::class, 'fetchCounterBillByIdAndVoucherType']);
     });
 
 });

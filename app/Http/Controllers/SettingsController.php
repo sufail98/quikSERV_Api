@@ -44,7 +44,7 @@ class SettingsController extends Controller
                 ], 404);
             }
 
-            $result = DB::select('SELECT public.update_settings(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) AS updated_id', [
+            $result = DB::select('SELECT public.update_settings(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) AS updated_id', [
                 $id,
                 $request->cash_ledger_id,
                 $request->card_ledger_id,
@@ -60,7 +60,8 @@ class SettingsController extends Controller
                 $request->isSalesrate_editable,
                 $request->branchId,
                 now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s'),
-                $request->ModifiedUser
+                $request->ModifiedUser,
+                $request->isSingleCounter
             ]);
 
             DB::commit();
