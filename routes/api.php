@@ -16,7 +16,7 @@ use App\Http\Controllers\AccountLedgerController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TableController;
 use App\Http\Controllers\CounterController;
-
+use App\Http\Controllers\OrderMasterController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -170,6 +170,25 @@ Route::middleware(['database.switcher', 'auth:sanctum'])->group(function () {
         Route::post('/save-counter-details', [CounterController::class, 'store']);
         Route::post('/save-counter-bill-details', [CounterController::class, 'SaveCounterBillDetails']);
         Route::post('/fetch-counter-bill-details', [CounterController::class, 'fetchCounterBillByIdAndVoucherType']);
+    });
+
+    // ordermaster
+    Route::prefix('ordermaster')->group(function () {
+        Route::get('/ordermaster/{id}', [OrderMasterController::class, 'index']);
+        Route::post('/get-ordermaster', [OrderMasterController::class, 'getOrderMaster']);
+        Route::post('/save-ordermaster', [OrderMasterController::class, 'store']);
+        Route::post('/update-ordermaster', [OrderMasterController::class, 'update']);
+        Route::post('/get-ordermaster-date', [OrderMasterController::class, 'getOrderMasterDate']);
+        Route::post('/move-table', [OrderMasterController::class, 'MoveTableOrder']);
+        Route::post('/merge-table', [OrderMasterController::class, 'MergeTableOrder']);
+        Route::post('/get-orderlistbytokenbydate', [OrderMasterController::class, 'getOrderByTokenListByDate']);
+        Route::post('/get-orderdetailsbytoken', [OrderMasterController::class, 'getOrderDetailsByToken']);
+        Route::post('/update-ordermasterwithtoken', [OrderMasterController::class, 'updateOrderwithToken']);
+
+
+
+
+
     });
 
 });

@@ -951,9 +951,10 @@ class SalesMasterController extends Controller
             }
 
             DB::select('SELECT update_merged_table_status_bysale(?)', [$request->orderMasterId]);
-            DB::select('SELECT update_table_status(?, ?)', [
+            DB::select('SELECT update_table_status(?, ?, ?)', [
                 $request->table_id, // table_id
-                0 // status
+                0, // status
+                $request->branchId
             ]);
             DB::select('SELECT update_bill_status_in_order(?, ?)', [
                 $request->orderMasterId, // OrderMasterId
@@ -1190,9 +1191,10 @@ class SalesMasterController extends Controller
                     $request->SalesMasterId    // SalesMasterId
                 ]);
 
-                DB::select('SELECT update_table_status(?, ?)', [
+                DB::select('SELECT update_table_status(?, ?, ?)', [
                     $request->table_id, // table_id
-                    0 // status
+                    0, // status
+                    $request->branchId
                 ]);
 
                 DB::select('SELECT update_bill_status_in_order(?, ?)', [
