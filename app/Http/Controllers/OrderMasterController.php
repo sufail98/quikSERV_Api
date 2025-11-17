@@ -755,4 +755,37 @@ class OrderMasterController extends Controller
 			], 500);
 		}
 	}
+
+    public function CancelOrderMaster(Request $request)
+    {
+        DB::beginTransaction();
+		try {
+
+            DB::select('SELECT update_bill_status_in_order(?, ?)', [
+                $request->orderMasterId, // OrderMasterId
+                'C'                       // BillStatus
+            ]);
+
+            DB::select('SELECT update_table_status(?, ?, ?)', [
+                $request->table_id, // table_id
+                0, // status
+                $request->branchId
+            ]);
+
+            DB::commit();
+
+            return response()->json([
+                'status' => 201,
+                'error' => false,
+                'message' => 'Cancelled successfully'
+            ], 201);
+        } catch (\Throwable $e) {
+			DB::rollBack();
+			return response()->json([
+				'status' => 500,
+				'error' => true,
+				'message' => $e->getMessage(),
+			], 500);
+		}
+    }
 }

@@ -184,11 +184,7 @@ Route::middleware(['database.switcher', 'auth:sanctum'])->group(function () {
         Route::post('/get-orderlistbytokenbydate', [OrderMasterController::class, 'getOrderByTokenListByDate']);
         Route::post('/get-orderdetailsbytoken', [OrderMasterController::class, 'getOrderDetailsByToken']);
         Route::post('/update-ordermasterwithtoken', [OrderMasterController::class, 'updateOrderwithToken']);
-
-
-
-
-
+        Route::post('/cancel-ordermaster', [OrderMasterController::class, 'CancelOrderMaster']);
     });
 
 });
